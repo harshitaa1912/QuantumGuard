@@ -1,0 +1,6 @@
+algorithm,device,metric,value,unit
+ML-KEM,ESP32-S3,key_generation,10.5,ms
+ML-KEM,ESP32-S3,encryption,12.2,ms
+ML-DSA,ESP32-S3,signing,45.8,ms
+SLH-DSA,ESP32-S3,signing,182.4,ms
+ECDSA,ESP32-S3,signing,8.1,ms

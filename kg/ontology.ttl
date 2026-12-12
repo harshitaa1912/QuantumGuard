@@ -1,0 +1,1 @@
+@prefix qg: <https://quantumguard.example/ontology#> .

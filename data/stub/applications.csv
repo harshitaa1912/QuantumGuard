@@ -1,0 +1,6 @@
+id,name,category,criticality
+app-001,IoT Firmware,embedded,high
+app-002,TLS Gateway,network,high
+app-003,Secure Messaging,communication,high
+app-004,Payment System,financial,critical
+app-005,Document Storage,enterprise,medium

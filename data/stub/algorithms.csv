@@ -1,0 +1,6 @@
+id,name,type,nist_standard,status
+alg-001,ML-KEM,key encapsulation,true,standard
+alg-002,ML-DSA,digital signature,true,standard
+alg-003,SLH-DSA,digital signature,true,standard
+alg-004,RSA,key exchange,false,legacy
+alg-005,ECDSA,digital signature,false,legacy
