@@ -1,0 +1,27 @@
+source_id,title,organization,url,publication_date,access_date,document_section,source_type,verification_status
+SRC-001,NIST Post-Quantum Cryptography Project,NIST,https://csrc.nist.gov/projects/post-quantum-cryptography,,2026-12-12,project overview,official_project_page,pending_verification
+SRC-002,FIPS 203 Module-Lattice-Based Key-Encapsulation Mechanism Standard,NIST,https://csrc.nist.gov/pubs/fips/203/final,2024-08-13,2026-12-12,abstract; document history,standard,verified_fetched
+SRC-003,FIPS 204 Module-Lattice-Based Digital Signature Standard,NIST,https://csrc.nist.gov/pubs/fips/204/final,2024-08-13,2026-12-12,abstract; document history,standard,verified_fetched
+SRC-004,FIPS 205 Stateless Hash-Based Digital Signature Standard,NIST,https://csrc.nist.gov/pubs/fips/205/final,2024-08-13,2026-12-12,abstract; document history,standard,verified_fetched
+SRC-005,NIST IR 8547 Transition to Post-Quantum Cryptography Standards,NIST,https://csrc.nist.gov/pubs/ir/8547/final,2026-10-27,2026-12-12,"Sec 2.1, 3, 4; Tables 1-8",guidance,verified_fetched
+SRC-006,liboqs algorithm metadata: ML-KEM (docs/algorithms/kem/ml_kem.yml),Open Quantum Safe,https://github.com/open-quantum-safe/liboqs/blob/main/docs/algorithms/kem/ml_kem.yml,,2026-12-12,parameter-sets,library_metadata,verified_fetched
+SRC-007,liboqs algorithm metadata: ML-DSA (docs/algorithms/sig/ml_dsa.yml),Open Quantum Safe,https://github.com/open-quantum-safe/liboqs/blob/main/docs/algorithms/sig/ml_dsa.yml,,2026-12-12,parameter-sets,library_metadata,verified_fetched
+SRC-008,liboqs algorithm metadata: SLH-DSA (docs/algorithms/sig/slh_dsa.yml),Open Quantum Safe,https://github.com/open-quantum-safe/liboqs/blob/main/docs/algorithms/sig/slh_dsa.yml,,2026-12-12,parameter-sets,library_metadata,verified_fetched
+SRC-009,pqm4 README (Cortex-M4 PQC benchmarks),mupq / pqm4,https://github.com/mupq/pqm4,,2026-12-12,benchmark tables (not yet extracted),benchmark_repository,downloaded_not_yet_extracted
+SRC-010,liboqs README,Open Quantum Safe,https://github.com/open-quantum-safe/liboqs,,2026-12-12,supported algorithms (not yet extracted),library_documentation,downloaded_not_yet_extracted
+SRC-011,Open Quantum Safe project site,Open Quantum Safe,https://openquantumsafe.org/,,2026-12-12,overview,project_page,pending_verification
+SRC-012,Espressif documentation,Espressif,https://docs.espressif.com/,,2026-12-12,hardware datasheets,vendor_documentation,pending_verification
+SRC-013,Raspberry Pi documentation,Raspberry Pi Ltd,https://www.raspberrypi.com/documentation/,,2026-12-12,hardware specs,vendor_documentation,pending_verification
+SRC-014,IETF Datatracker,IETF,https://datatracker.ietf.org/,,2026-12-12,TLS/SSH/IPsec PQC drafts and RFCs,standards_portal,pending_verification
+SRC-015,NIST FIPS 186-5 Digital Signature Standard (DSS),NIST,https://doi.org/10.6028/NIST.FIPS.186-5,2023,2026-12-12,"RSA, ECDSA, EdDSA",standard,referenced_in_verified_source_not_fetched
+SRC-016,NIST SP 800-56A Rev.3 Pair-Wise Key-Establishment Using Discrete Logarithm Cryptography,NIST,https://doi.org/10.6028/NIST.SP.800-56Ar3,2018,2026-12-12,"FFDH, ECDH, MQV",standard,referenced_in_verified_source_not_fetched
+SRC-017,NIST SP 800-56B Rev.2 Pair-Wise Key-Establishment Using Integer Factorization Cryptography,NIST,https://doi.org/10.6028/NIST.SP.800-56Br2,2019,2026-12-12,RSA key agreement and key transport,standard,referenced_in_verified_source_not_fetched
+SRC-018,NIST FIPS 197 Advanced Encryption Standard,NIST,https://doi.org/10.6028/NIST.FIPS.197,2001,2026-12-12,AES,standard,referenced_in_verified_source_not_fetched
+SRC-019,NIST FIPS 180-4 Secure Hash Standard,NIST,https://doi.org/10.6028/NIST.FIPS.180-4,2015,2026-12-12,SHA-2,standard,referenced_in_verified_source_not_fetched
+SRC-020,NIST FIPS 202 SHA-3 Standard,NIST,https://doi.org/10.6028/NIST.FIPS.202,2015,2026-12-12,"SHA-3, SHAKE",standard,referenced_in_verified_source_not_fetched
+SRC-021,NIST SP 800-208 Stateful Hash-Based Signature Schemes,NIST,https://doi.org/10.6028/NIST.SP.800-208,2020,2026-12-12,"LMS, XMSS",standard,referenced_in_verified_source_not_fetched
+SRC-022,NIST SP 800-227 Recommendations for Key-Encapsulation Mechanisms,NIST,https://doi.org/10.6028/NIST.SP.800-227,2025,2026-12-12,KEM combiners,guidance,referenced_in_verified_source_not_fetched
+SRC-023,Executive Order 14412 Securing the Nation Against Advanced Cryptographic Attacks,The White House,https://www.govinfo.gov/app/details/DCPD-202600417,2026-06-22,2026-12-12,federal PQC policy,policy,referenced_in_verified_source_not_fetched
+SRC-024,OMB Memorandum M-26-15 Execution of the Migration to Post-Quantum Cryptography,OMB,https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf,2026-06-24,2026-12-12,federal PQC migration,policy,referenced_in_verified_source_not_fetched
+SRC-025,National Security Memorandum 10,The White House,https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2022/05/04/national-security-memorandum-on-promoting-united-states-leadership-in-quantum-computing-while-mitigating-risks-to-vulnerable-cryptographic-systems/,2022-05-04,2026-12-12,2035 federal target,policy,referenced_in_verified_source_not_fetched
+SRC-026,NIST news: NIST Report Provides Guidelines for Transition to PQC Standards,NIST,https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography,2026-10-27,2026-12-12,news article,news,verified_fetched

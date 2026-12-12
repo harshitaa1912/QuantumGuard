@@ -1,6 +1,3 @@
-id,name,platform,architecture,ram_mb,storage_mb,pqc_support
-dev-001,ESP32-S3,Embedded,xtensa-lx7,512,384,limited
-dev-002,Raspberry Pi 5,Edge,arm64,8192,32768,yes
-dev-003,Server,Data center,x86-64,65536,1048576,yes
-dev-004,Android Phone,Mobile,arm64,8192,128000,limited
-dev-005,Laptop,Desktop,x86-64,16384,512000,yes
+device_id,name,ram_kb,flash_kb,cpu_class,criticality
+dev_esp32s3_01,ESP32-S3 Sensor Node,512,8192,xtensa-lx7,high
+dev_gateway_01,Edge Gateway,4194304,32768,arm-a72,critical

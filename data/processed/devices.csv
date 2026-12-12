@@ -1,0 +1,7 @@
+device_id,name,ram_kb,flash_kb,cpu_class,criticality
+dev_esp32s3_01,ESP32-S3 Sensor Node (synthetic),512,8192,xtensa-lx7,high
+dev_esp32s3_02,ESP32-S3 Ventilation Controller (synthetic),512,8192,xtensa-lx7,medium
+dev_gateway_01,Edge Gateway (synthetic),4194304,32768,arm-a72,critical
+dev_nucleo_l4r5zi_01,Nucleo-L4R5ZI Firmware Node (synthetic),640,2048,cortex-m4,high
+dev_stm32f4disco_01,STM32F4 Discovery Leak Sensor (synthetic),192,1024,cortex-m4,medium
+dev_nucleo_l476rg_01,Nucleo-L476RG Legacy Logger (synthetic),128,1024,cortex-m4,low

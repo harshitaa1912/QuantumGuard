@@ -1,6 +1,5 @@
-source,target,relation
-app-001,alg-001,recommends
-app-002,proto-001,uses
-proto-001,alg-001,supports
-dev-001,alg-001,can_run
-alg-004,alg-001,replaceable_by
+source_id,relation,target_id,source_doc
+dev_esp32s3_01,usesProtocol,proto_tls13_ecdhe_ecdsa,synthetic
+dev_gateway_01,usesProtocol,proto_tls13_ecdhe_ecdsa,synthetic
+proto_tls13_ecdhe_ecdsa,implementsAlgorithm,algo_ecdh_p256,synthetic
+proto_tls13_ecdhe_ecdsa,implementsAlgorithm,algo_ecdsa_p256,synthetic

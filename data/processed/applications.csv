@@ -1,0 +1,7 @@
+app_id,name,runs_on_device,data_sensitivity,data_shelf_life_years,internet_facing
+app_smartmeter,Smart Meter Telemetry,dev_esp32s3_01,4,15,yes
+app_payments,Payment Service,dev_gateway_01,5,10,yes
+app_fwupdate,Firmware Update Client,dev_nucleo_l4r5zi_01,4,12,yes
+app_leaksensor,Leak Sensor Reporting,dev_stm32f4disco_01,2,3,no
+app_ventctrl,Ventilation Control,dev_esp32s3_02,2,2,no
+app_legacylogger,Legacy Data Logger,dev_nucleo_l476rg_01,3,5,no

@@ -1,1 +1,43 @@
-@prefix qg: <https://quantumguard.example/ontology#> .
+@prefix qg: <http://quantumguard.example/onto#> .
+@prefix algo: <http://securitytoolbox.appspot.com/securityAlgorithms#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+qg:Device a owl:Class ; rdfs:label "Device" .
+qg:Application a owl:Class ; rdfs:label "Application" .
+qg:Protocol a owl:Class ; rdfs:label "Protocol configuration" .
+qg:Algorithm a owl:Class ; rdfs:label "Cryptographic algorithm" .
+qg:QuantumThreat a owl:Class ; rdfs:label "Quantum threat" .
+qg:Standard a owl:Class ; rdfs:label "Cryptographic standard" .
+qg:Library a owl:Class ; rdfs:label "Cryptographic library" .
+qg:MigrationStrategy a owl:Class ; rdfs:label "Migration strategy" .
+
+# QuantumGuard's algorithm taxonomy extends and aligns with STAC's generic vocabulary.
+qg:AsymmetricAlgorithm rdfs:subClassOf qg:Algorithm, algo:AsymmetricAlgorithm .
+qg:DigitalSignature rdfs:subClassOf qg:Algorithm, algo:SignatureAlgorithm .
+qg:EncryptionAlgorithm rdfs:subClassOf qg:Algorithm, algo:EncryptionAlgorithm .
+qg:HashFunction rdfs:subClassOf qg:Algorithm, algo:HashAlgorithm .
+qg:DigitalSignature skos:closeMatch algo:SignatureAlgorithm .
+qg:HashFunction skos:closeMatch algo:HashAlgorithm .
+
+qg:runsOn a owl:ObjectProperty ;
+    rdfs:label "runs on" ; rdfs:domain qg:Application ; rdfs:range qg:Device .
+qg:usesProtocol a owl:ObjectProperty ;
+    rdfs:label "uses protocol configuration" ; rdfs:domain qg:Device ; rdfs:range qg:Protocol .
+qg:implementsAlgorithm a owl:ObjectProperty ;
+    rdfs:label "implements algorithm" ; rdfs:domain qg:Protocol ; rdfs:range qg:Algorithm .
+qg:vulnerableTo a owl:ObjectProperty ;
+    rdfs:label "vulnerable to quantum threat" ; rdfs:domain qg:Algorithm ; rdfs:range qg:QuantumThreat .
+qg:replacedBy a owl:ObjectProperty ;
+    rdfs:label "replaced by" ; rdfs:domain qg:Algorithm ; rdfs:range qg:Algorithm .
+qg:standardizedIn a owl:ObjectProperty ;
+    rdfs:label "standardized in" ; rdfs:domain qg:Algorithm ; rdfs:range qg:Standard .
+qg:supportedBy a owl:ObjectProperty ;
+    rdfs:label "supported by library" ; rdfs:domain qg:Algorithm ; rdfs:range qg:Library .
+qg:requiresRam a owl:ObjectProperty ;
+    rdfs:label "requires RAM profile" ; rdfs:domain qg:Algorithm ; rdfs:range qg:Device .
+qg:sourceCitation a owl:DatatypeProperty ;
+    rdfs:label "source citation" ; rdfs:range xsd:string .

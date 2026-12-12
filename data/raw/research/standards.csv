@@ -1,0 +1,16 @@
+standard_id,identifier,title,organization,publication_date,status,source_id
+STD-FIPS203,FIPS 203,Module-Lattice-Based Key-Encapsulation Mechanism Standard,NIST,2024-08-13,final,SRC-002
+STD-FIPS204,FIPS 204,Module-Lattice-Based Digital Signature Standard,NIST,2024-08-13,final,SRC-003
+STD-FIPS205,FIPS 205,Stateless Hash-Based Digital Signature Standard,NIST,2024-08-13,final,SRC-004
+STD-IR8547,NIST IR 8547,Transition to Post-Quantum Cryptography Standards,NIST,2026-10-27,final,SRC-005
+STD-FIPS186-5,FIPS 186-5,Digital Signature Standard (DSS),NIST,2023,final,SRC-015
+STD-SP80056A,SP 800-56A Rev.3,Pair-Wise Key-Establishment Schemes Using Discrete Logarithm Cryptography,NIST,2018,final,SRC-016
+STD-SP80056B,SP 800-56B Rev.2,Pair-Wise Key-Establishment Schemes Using Integer Factorization Cryptography,NIST,2019,final,SRC-017
+STD-FIPS197,FIPS 197,Advanced Encryption Standard (AES),NIST,2001,final,SRC-018
+STD-FIPS180-4,FIPS 180-4,Secure Hash Standard (SHS),NIST,2015,final,SRC-019
+STD-FIPS202,FIPS 202,SHA-3 Standard,NIST,2015,final,SRC-020
+STD-SP800208,SP 800-208,Recommendation for Stateful Hash-Based Signature Schemes,NIST,2020,final,SRC-021
+STD-SP800227,SP 800-227,Recommendations for Key-Encapsulation Mechanisms,NIST,2025,final,SRC-022
+STD-EO14412,EO 14412,Securing the Nation Against Advanced Cryptographic Attacks,The White House,2026-06-22,executive_order_mandatory_for_federal_agencies,SRC-023
+STD-OMBM2615,OMB M-26-15,Execution of the Migration to Post-Quantum Cryptography,OMB,2026-06-24,federal_memorandum_mandatory_for_agencies,SRC-024
+STD-NSM10,NSM-10,National Security Memorandum on Promoting US Leadership in Quantum Computing While Mitigating Risks to Vulnerable Cryptographic Systems,The White House,2022-05-04,policy_target_2035,SRC-025

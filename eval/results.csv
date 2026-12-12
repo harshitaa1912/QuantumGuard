@@ -1,1 +1,161 @@
-question,mode,answer,ground_truth,score
+id,type,mode,question,answer,ground_truth,score
+1,direct,kg,Is ECDH P-256 quantum-vulnerable?,"Answer: ECDH P-256 is quantum-vulnerable. Type: key_exchange; family: ecc; NIST quantum level: 0; standard: no FIPS standard recorded; replacement: ML-KEM-768.
+Graph path: algo_ecdh_p256 -> threat_shor
+Evidence: processed algorithms.csv; NIST FIPS metadata
+Confidence: high",Yes. Replaced by ML-KEM (FIPS 203).,2
+1,direct,nokg,Is ECDH P-256 quantum-vulnerable?,"Answer: The no-KG baseline is not an independent AI model in this build. Without an external model, I cannot produce a fair no-KG answer; the project-specific data and graph are intentionally not queried.
+Graph path: Not available
+Evidence: No-KG baseline is not configured
+Confidence: low",Yes. Replaced by ML-KEM (FIPS 203).,
+2,direct,kg,Is RSA-2048 quantum-vulnerable?,"Answer: RSA-2048 is quantum-vulnerable. Type: signature; family: rsa; NIST quantum level: 0; standard: no FIPS standard recorded; replacement: ML-DSA-65.
+Graph path: algo_rsa2048 -> threat_shor
+Evidence: processed algorithms.csv; NIST FIPS metadata
+Confidence: high",Yes. Replaced by ML-DSA for signatures (FIPS 204).,2
+2,direct,nokg,Is RSA-2048 quantum-vulnerable?,"Answer: The no-KG baseline is not an independent AI model in this build. Without an external model, I cannot produce a fair no-KG answer; the project-specific data and graph are intentionally not queried.
+Graph path: Not available
+Evidence: No-KG baseline is not configured
+Confidence: low",Yes. Replaced by ML-DSA for signatures (FIPS 204).,
+3,direct,kg,Is ML-KEM-768 safe?,"Answer: ML-KEM-768 is marked quantum-safe. Type: kem; family: lattice; NIST quantum level: 3; standard: FIPS 203; replacement: no replacement recorded.
+Graph path: algo_mlkem768
+Evidence: processed algorithms.csv; NIST FIPS metadata
+Confidence: high",Yes. It is lattice-based and standardized in FIPS 203.,3
+3,direct,nokg,Is ML-KEM-768 safe?,"Answer: The no-KG baseline is not an independent AI model in this build. Without an external model, I cannot produce a fair no-KG answer; the project-specific data and graph are intentionally not queried.
+Graph path: Not available
+Evidence: No-KG baseline is not configured
+Confidence: low",Yes. It is lattice-based and standardized in FIPS 203.,
+4,direct,kg,Which standard covers ML-DSA?,"Answer: ML-DSA-65 is marked quantum-safe. Type: signature; family: lattice; NIST quantum level: 3; standard: FIPS 204; replacement: no replacement recorded.
+Graph path: algo_mldsa65
+Evidence: processed algorithms.csv; NIST FIPS metadata
+Confidence: high",FIPS 204.,2
+4,direct,nokg,Which standard covers ML-DSA?,"Answer: The no-KG baseline is not an independent AI model in this build. Without an external model, I cannot produce a fair no-KG answer; the project-specific data and graph are intentionally not queried.
+Graph path: Not available
+Evidence: No-KG baseline is not configured
+Confidence: low",FIPS 204.,
+5,direct,kg,What is the effect of AES-128 under Grover's algorithm?,"Answer: AES-128 is has reduced quantum security. Type: symmetric; family: symmetric; NIST quantum level: 1; standard: no FIPS standard recorded; replacement: AES-256.
+Graph path: algo_aes128 -> threat_grover
+Evidence: processed algorithms.csv; NIST FIPS metadata
+Confidence: high",AES-128 is reduced; migrate to AES-256.,3
+5,direct,nokg,What is the effect of AES-128 under Grover's algorithm?,"Answer: The no-KG baseline is not an independent AI model in this build. Without an external model, I cannot produce a fair no-KG answer; the project-specific data and graph are intentionally not queried.
+Graph path: Not available
+Evidence: No-KG baseline is not configured
+Confidence: low",AES-128 is reduced; migrate to AES-256.,
+6,indirect,kg,Which algorithms make app_smartmeter vulnerable?,"Answer: Smart Meter Telemetry has 2 vulnerability path(s): Smart Meter Telemetry -> ESP32-S3 Sensor Node (synthetic) -> TLS 1.3 (ECDHE-ECDSA) -> ECDH P-256 -> Shor quantum threat; Smart Meter Telemetry -> ESP32-S3 Sensor Node (synthetic) -> TLS 1.3 (ECDHE-ECDSA) -> ECDSA P-256 -> Shor quantum threat. The application inherits the algorithm risk through its device and protocol (rule R2).
+Graph path: app_smartmeter -> dev_esp32s3_01 -> proto_tls13_ecdhe_ecdsa -> algo_ecdh_p256 -> threat_shor
+Evidence: processed CSV relationships; RDF graph query; rule R2
+Confidence: high",ECDH P-256 and ECDSA P-256 through its TLS configuration.,3
+6,indirect,nokg,Which algorithms make app_smartmeter vulnerable?,"Answer: The no-KG baseline is not an independent AI model in this build. Without an external model, I cannot produce a fair no-KG answer; the project-specific data and graph are intentionally not queried.
+Graph path: Not available
+Evidence: No-KG baseline is not configured
+Confidence: low",ECDH P-256 and ECDSA P-256 through its TLS configuration.,
+7,indirect,kg,What is the dependency path for app_smartmeter?,"Answer: Smart Meter Telemetry has 2 vulnerability path(s): Smart Meter Telemetry -> ESP32-S3 Sensor Node (synthetic) -> TLS 1.3 (ECDHE-ECDSA) -> ECDH P-256 -> Shor quantum threat; Smart Meter Telemetry -> ESP32-S3 Sensor Node (synthetic) -> TLS 1.3 (ECDHE-ECDSA) -> ECDSA P-256 -> Shor quantum threat. The application inherits the algorithm risk through its device and protocol (rule R2).
+Graph path: app_smartmeter -> dev_esp32s3_01 -> proto_tls13_ecdhe_ecdsa -> algo_ecdh_p256 -> threat_shor
+Evidence: processed CSV relationships; RDF graph query; rule R2
+Confidence: high",Application to ESP32-S3 to TLS protocol to vulnerable algorithms to Shor threat.,3
+7,indirect,nokg,What is the dependency path for app_smartmeter?,"Answer: The no-KG baseline is not an independent AI model in this build. Without an external model, I cannot produce a fair no-KG answer; the project-specific data and graph are intentionally not queried.
+Graph path: Not available
+Evidence: No-KG baseline is not configured
+Confidence: low",Application to ESP32-S3 to TLS protocol to vulnerable algorithms to Shor threat.,
+8,indirect,kg,Is app_payments indirectly vulnerable?,"Answer: Payment Service has 4 vulnerability path(s): Payment Service -> Edge Gateway (synthetic) -> IPsec IKEv2 (DH-2048 + RSA-2048 auth) -> RSA-2048 -> Shor quantum threat; Payment Service -> Edge Gateway (synthetic) -> IPsec IKEv2 (DH-2048 + RSA-2048 auth) -> Diffie-Hellman 2048 -> Shor quantum threat; Payment Service -> Edge Gateway (synthetic) -> TLS 1.3 (ECDHE-ECDSA) -> ECDH P-256 -> Shor quantum threat; Payment Service -> Edge Gateway (synthetic) -> TLS 1.3 (ECDHE-ECDSA) -> ECDSA P-256 -> Shor quantum threat. The application inherits the algorithm risk through its device and protocol (rule R2).
+Graph path: app_payments -> dev_gateway_01 -> proto_ipsec_ikev2_dh2048_rsa -> algo_rsa2048 -> threat_shor
+Evidence: processed CSV relationships; RDF graph query; rule R2
+Confidence: high","Yes, through TLS and ECDH/ECDSA.",3
+8,indirect,nokg,Is app_payments indirectly vulnerable?,"Answer: The no-KG baseline is not an independent AI model in this build. Without an external model, I cannot produce a fair no-KG answer; the project-specific data and graph are intentionally not queried.
+Graph path: Not available
+Evidence: No-KG baseline is not configured
+Confidence: low","Yes, through TLS and ECDH/ECDSA.",
+9,indirect,kg,Which protocols inherit quantum vulnerability?,"Answer: Protocol configurations with Shor-vulnerable algorithms: DTLS 1.2 (ECDHE-ECDSA); IPsec IKEv2 (DH-2048 + RSA-2048 auth); MQTT over TLS 1.3 (ECDHE-ECDSA); SSH (ECDH P-256 + Ed25519 host key); TLS 1.2 (RSA-2048 key transport and auth + AES-128); TLS 1.3 (ECDHE-ECDSA); TLS 1.3 (X25519 + Ed25519).
+Graph path: Not available
+Evidence: RDF graph query over processed CSV data
+Confidence: high",TLS and DTLS configurations containing ECDH or ECDSA inherit vulnerability.,3
+9,indirect,nokg,Which protocols inherit quantum vulnerability?,"Answer: The no-KG baseline is not an independent AI model in this build. Without an external model, I cannot produce a fair no-KG answer; the project-specific data and graph are intentionally not queried.
+Graph path: Not available
+Evidence: No-KG baseline is not configured
+Confidence: low",TLS and DTLS configurations containing ECDH or ECDSA inherit vulnerability.,
+10,indirect,kg,Does SSH with ECDH and Ed25519 need migration?,"Answer: Replace Ed25519 with ML-DSA-65 (FIPS 204). Use a hybrid classical + PQC transition by default. Hardware fit evidence: proxy.
+Graph path: algo_ed25519 -> algo_mldsa65
+Evidence: Signature is quantum-vulnerable (R1); replaced by ML-DSA (R3); fits device RAM (R4); hybrid during transition (R7)
+Confidence: medium","Yes, both public-key algorithms are vulnerable.",1
+10,indirect,nokg,Does SSH with ECDH and Ed25519 need migration?,"Answer: The no-KG baseline is not an independent AI model in this build. Without an external model, I cannot produce a fair no-KG answer; the project-specific data and graph are intentionally not queried.
+Graph path: Not available
+Evidence: No-KG baseline is not configured
+Confidence: low","Yes, both public-key algorithms are vulnerable.",
+11,hardware,kg,Does ML-DSA-65 fit the ESP32-S3?,"Answer: ML-DSA-65 fits ESP32-S3 Sensor Node (synthetic) under the 50% RAM-headroom assumption: 77.76 KB needed, 256.00 KB usable. Evidence quality: proxy. algo_mldsa65 benchmark on cortex-m4 (proxy, not measured on xtensa-lx7).
+Graph path: Not available
+Evidence: https://github.com/mupq/pqm4/blob/master/benchmarks.md
+Confidence: medium","Yes under the 50 percent RAM headroom assumption, at 77.76 KB versus 256 KB usable RAM; Cortex-M4 evidence is proxy.",2
+11,hardware,nokg,Does ML-DSA-65 fit the ESP32-S3?,"Answer: The no-KG baseline is not an independent AI model in this build. Without an external model, I cannot produce a fair no-KG answer; the project-specific data and graph are intentionally not queried.
+Graph path: Not available
+Evidence: No-KG baseline is not configured
+Confidence: low","Yes under the 50 percent RAM headroom assumption, at 77.76 KB versus 256 KB usable RAM; Cortex-M4 evidence is proxy.",
+12,hardware,kg,Is there an ML-KEM-512 benchmark measured directly on ESP32-S3?,"Answer: ML-KEM-512 fits ESP32-S3 Sensor Node (synthetic) under the 50% RAM-headroom assumption: 9.34 KB needed, 256.00 KB usable. Evidence quality: proxy. algo_mlkem512 benchmark on cortex-m4 (proxy, not measured on xtensa-lx7).
+Graph path: Not available
+Evidence: https://github.com/mupq/pqm4/blob/master/benchmarks.md
+Confidence: medium",No direct ESP32-S3 measurement exists. pqm4 Cortex-M4 data is available as proxy and does not establish a measured Xtensa result.,2
+12,hardware,nokg,Is there an ML-KEM-512 benchmark measured directly on ESP32-S3?,"Answer: The no-KG baseline is not an independent AI model in this build. Without an external model, I cannot produce a fair no-KG answer; the project-specific data and graph are intentionally not queried.
+Graph path: Not available
+Evidence: No-KG baseline is not configured
+Confidence: low",No direct ESP32-S3 measurement exists. pqm4 Cortex-M4 data is available as proxy and does not establish a measured Xtensa result.,
+13,hardware,kg,What is the usable RAM for hardware migration?,"Answer: ML-DSA-65 fits ESP32-S3 Sensor Node (synthetic) under the 50% RAM-headroom assumption: 77.76 KB needed, 256.00 KB usable. Evidence quality: proxy. algo_mldsa65 benchmark on cortex-m4 (proxy, not measured on xtensa-lx7).
+Graph path: Not available
+Evidence: https://github.com/mupq/pqm4/blob/master/benchmarks.md
+Confidence: medium",50 percent of device RAM is usable for cryptography.,0
+13,hardware,nokg,What is the usable RAM for hardware migration?,"Answer: The no-KG baseline is not an independent AI model in this build. Without an external model, I cannot produce a fair no-KG answer; the project-specific data and graph are intentionally not queried.
+Graph path: Not available
+Evidence: No-KG baseline is not configured
+Confidence: low",50 percent of device RAM is usable for cryptography.,
+14,hardware,kg,What if no PQC candidate fits a device?,"Answer: If no post-quantum candidate fits the available RAM, the contract recommends strategy_defer_and_isolate: isolate the asset and defer migration until a suitable option is available.
+Graph path: Not available
+Evidence: Migration rule R4
+Confidence: high",Recommend strategy_defer_and_isolate.,2
+14,hardware,nokg,What if no PQC candidate fits a device?,"Answer: The no-KG baseline is not an independent AI model in this build. Without an external model, I cannot produce a fair no-KG answer; the project-specific data and graph are intentionally not queried.
+Graph path: Not available
+Evidence: No-KG baseline is not configured
+Confidence: low",Recommend strategy_defer_and_isolate.,
+15,hardware,kg,Which benchmark source is used for ML-KEM and ML-DSA?,"Answer: ML-KEM-768 fits ESP32-S3 Sensor Node (synthetic) under the 50% RAM-headroom assumption: 14.14 KB needed, 256.00 KB usable. Evidence quality: proxy. algo_mlkem768 benchmark on cortex-m4 (proxy, not measured on xtensa-lx7).
+Graph path: Not available
+Evidence: https://github.com/mupq/pqm4/blob/master/benchmarks.md
+Confidence: medium",pqm4 Cortex-M4 benchmark data.,2
+15,hardware,nokg,Which benchmark source is used for ML-KEM and ML-DSA?,"Answer: The no-KG baseline is not an independent AI model in this build. Without an external model, I cannot produce a fair no-KG answer; the project-specific data and graph are intentionally not queried.
+Graph path: Not available
+Evidence: No-KG baseline is not configured
+Confidence: low",pqm4 Cortex-M4 benchmark data.,
+16,priority,kg,Which application has highest migration priority?,"Answer: Smart Meter Telemetry (app_smartmeter) is highest priority at 72.0 (critical); HNDL risk: yes. Priority scores: Smart Meter Telemetry 72.0; Payment Service 60.0; Firmware Update Client 57.6; Legacy Data Logger 15.0; Leak Sensor Reporting 6.0; Ventilation Control 4.0.
+Graph path: Not available
+Evidence: processed applications.csv; rules R5-R6
+Confidence: high",app_smartmeter has score 72.0 and is critical.,2
+16,priority,nokg,Which application has highest migration priority?,"Answer: The no-KG baseline is not an independent AI model in this build. Without an external model, I cannot produce a fair no-KG answer; the project-specific data and graph are intentionally not queried.
+Graph path: Not available
+Evidence: No-KG baseline is not configured
+Confidence: low",app_smartmeter has score 72.0 and is critical.,
+17,priority,kg,What is app_payments priority score?,"Answer: Payment Service has priority score 60.0 (critical). HNDL risk: yes. Score = sensitivity 5 x shelf life 10 years x exposure 1.2.
+Graph path: Not available
+Evidence: processed applications.csv; rules R5-R6
+Confidence: high","60.0, critical tier.",2
+17,priority,nokg,What is app_payments priority score?,"Answer: The no-KG baseline is not an independent AI model in this build. Without an external model, I cannot produce a fair no-KG answer; the project-specific data and graph are intentionally not queried.
+Graph path: Not available
+Evidence: No-KG baseline is not configured
+Confidence: low","60.0, critical tier.",
+18,priority,kg,Which applications have HNDL risk?,"Answer: HNDL risk is flagged for: Smart Meter Telemetry, Payment Service, Firmware Update Client.
+Graph path: Not available
+Evidence: processed applications.csv; rules R5-R6
+Confidence: high",Smart Meter Telemetry and Payment Service.,3
+18,priority,nokg,Which applications have HNDL risk?,"Answer: The no-KG baseline is not an independent AI model in this build. Without an external model, I cannot produce a fair no-KG answer; the project-specific data and graph are intentionally not queried.
+Graph path: Not available
+Evidence: No-KG baseline is not configured
+Confidence: low",Smart Meter Telemetry and Payment Service.,
+19,priority,kg,How is priority score calculated?,"Answer: Priority score = data sensitivity (1-5) x data shelf life in years x exposure. Exposure is 1.2 for internet-facing applications and 1.0 otherwise. HNDL risk is true when shelf life + 3-year migration assumption > 10-year CRQC assumption.
+Graph path: Not available
+Evidence: processed applications.csv; rules R5-R6
+Confidence: high",Sensitivity times shelf life times exposure 1.2 for internet-facing applications.,3
+19,priority,nokg,How is priority score calculated?,"Answer: The no-KG baseline is not an independent AI model in this build. Without an external model, I cannot produce a fair no-KG answer; the project-specific data and graph are intentionally not queried.
+Graph path: Not available
+Evidence: No-KG baseline is not configured
+Confidence: low",Sensitivity times shelf life times exposure 1.2 for internet-facing applications.,
+20,priority,kg,What is the critical priority threshold?,"Answer: Smart Meter Telemetry (app_smartmeter) is highest priority at 72.0 (critical); HNDL risk: yes. Priority scores: Smart Meter Telemetry 72.0; Payment Service 60.0; Firmware Update Client 57.6; Legacy Data Logger 15.0; Leak Sensor Reporting 6.0; Ventilation Control 4.0.
+Graph path: Not available
+Evidence: processed applications.csv; rules R5-R6
+Confidence: high",Score 60 or higher.,2
+20,priority,nokg,What is the critical priority threshold?,"Answer: The no-KG baseline is not an independent AI model in this build. Without an external model, I cannot produce a fair no-KG answer; the project-specific data and graph are intentionally not queried.
+Graph path: Not available
+Evidence: No-KG baseline is not configured
+Confidence: low",Score 60 or higher.,

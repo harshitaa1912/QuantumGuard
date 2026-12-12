@@ -1,0 +1,14 @@
+dataset,field_or_rows,source_name,source_url,evidence_class,how_used,limitations
+algorithms.csv,PQC standards and parameter sets,NIST FIPS 203,https://csrc.nist.gov/pubs/fips/203/final,primary standard,ML-KEM metadata and standard association,Does not provide device-specific performance
+algorithms.csv,PQC standards and parameter sets,NIST FIPS 204,https://csrc.nist.gov/pubs/fips/204/final,primary standard,ML-DSA metadata and standard association,Does not provide device-specific performance
+algorithms.csv,PQC standards and parameter sets,NIST FIPS 205,https://csrc.nist.gov/pubs/fips/205/final,primary standard,SLH-DSA metadata and standard association,Does not provide device-specific performance
+algorithms.csv,legacy quantum-vulnerability classification,NIST IR 8547,https://csrc.nist.gov/pubs/ir/8547/final,government publication,Background for legacy public-key risk classification,Mapping into this project's categories is an interpretation
+algorithms.csv,parent_class mapping,STAC Algorithms Ontology (LOV snapshot 2015-01-11),https://lov.linkeddata.es/dataset/vocabs/algo/versions/2015-01-11.n3,existing ontology,Aligns local algorithm subclasses to STAC terms,The local ontology extends STAC; it is not a wholesale replacement or owl:imports
+algorithms.csv,primitive and security-level field naming,CycloneDX CBOM,https://cyclonedx.org/capabilities/cbom/,vocabulary alignment,CBOM-style algorithm attributes,This project does not import the full CBOM ontology
+devices.csv,ESP32-S3 hardware capacity,Espressif ESP32-S3 datasheet,https://documentation.espressif.com/esp32-s3_datasheet_en.html,manufacturer datasheet,Device memory and CPU attributes,Inventory assignment/name is synthetic
+devices.csv,Cortex-M4 board hardware capacity,pqm4 project documentation,https://github.com/mupq/pqm4,project documentation,Hardware class and RAM/flash values for listed boards,Check exact board revision before real deployment
+applications.csv,all rows,QuantumGuard synthetic inventory,,synthetic scenario,Application name/device assignment/sensitivity/shelf-life/exposure,Fictional organizations and values; not field measurements
+protocols.csv,all rows,QuantumGuard synthetic inventory,,synthetic scenario,Protocol configuration records,Fictional deployments; not extracted from a live system
+edges.csv,rows with source_doc=synthetic,QuantumGuard synthetic inventory,,synthetic scenario,Device-to-protocol and protocol-to-algorithm assignments,Not discovered from traffic or device scans
+benchmarks.csv,all rows,pqm4 benchmark tables,https://github.com/mupq/pqm4/blob/master/benchmarks.md,measured upstream benchmark,Stack/RAM and operation-time inputs,Cortex-M4 data; ESP32-S3 values are proxy only; SLH-DSA rows use predecessor SPHINCS+ data
+kg/rules.py,priority and hardware constants,QuantumGuard assumptions,,assumption,"RAM headroom, migration duration, CRQC horizon","These are configurable project assumptions, not empirically measured facts"

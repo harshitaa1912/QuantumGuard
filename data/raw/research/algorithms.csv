@@ -1,0 +1,17 @@
+algorithm_id,name,family,category,mathematical_foundation,quantum_status,standardization_status,source_id,evidence_status
+ALG-RSA-ENC,RSA key transport,RSA,asymmetric,integer factorization,quantum_vulnerable_shor,approved_standard_scheduled_for_deprecation,SRC-005,verified
+ALG-RSA-SIG,RSA digital signature,RSA,asymmetric,integer factorization,quantum_vulnerable_shor,approved_standard_scheduled_for_deprecation,SRC-005,verified
+ALG-DH,Finite-field Diffie-Hellman,DH,asymmetric,discrete logarithm (finite field),quantum_vulnerable_shor,approved_standard_scheduled_for_deprecation,SRC-005,verified
+ALG-ECDH,ECDH,ECC,asymmetric,elliptic-curve discrete logarithm,quantum_vulnerable_shor,approved_standard_scheduled_for_deprecation,SRC-005,verified
+ALG-ECDSA,ECDSA,ECC,asymmetric,elliptic-curve discrete logarithm,quantum_vulnerable_shor,approved_standard_scheduled_for_deprecation,SRC-005,verified
+ALG-ED25519,Ed25519 (EdDSA),EdDSA,asymmetric,elliptic-curve discrete logarithm,quantum_vulnerable_shor,approved_standard_scheduled_for_deprecation,SRC-005,verified_family_level
+ALG-X25519,X25519,ECC,asymmetric,elliptic-curve discrete logarithm (Curve25519),quantum_vulnerable_shor,ietf_specified_rfc7748_not_fetched,SRC-005,inferred_from_family_pending_citation
+ALG-AES,AES,AES,symmetric,substitution-permutation network (block cipher),quantum_resistant_at_128bit_plus_grover_margin_reduction,approved_standard_no_transition_expected,SRC-005,verified
+ALG-SHA2,SHA-2 family,SHA-2,hash,Merkle-Damgard hash construction,quantum_resistant_at_128bit_plus_grover_margin_reduction,approved_standard_no_transition_expected,SRC-005,verified
+ALG-SHA3,SHA-3 family,SHA-3,hash,Keccak sponge construction,quantum_resistant_at_128bit_plus_grover_margin_reduction,approved_standard_no_transition_expected,SRC-005,verified
+ALG-MLKEM,ML-KEM,ML-KEM,asymmetric,Module Learning With Errors (lattice),quantum_resistant_believed,finalized_standard_FIPS203,SRC-002,verified
+ALG-MLDSA,ML-DSA,ML-DSA,asymmetric,module lattice problems,quantum_resistant_believed,finalized_standard_FIPS204,SRC-003,verified
+ALG-SLHDSA,SLH-DSA,SLH-DSA,asymmetric,hash-based signatures,quantum_resistant_believed,finalized_standard_FIPS205,SRC-004,verified
+ALG-LMS-XMSS,LMS/HSS and XMSS/XMSS^MT (stateful hash-based),stateful HBS,asymmetric,hash-based signatures,quantum_resistant_believed,finalized_standard_SP800-208,SRC-005,verified
+ALG-HQC,HQC (KEM),HQC,asymmetric,code-based,quantum_resistant_believed,selected_by_NIST_FIPS_under_development,SRC-005,verified
+ALG-FNDSA,FALCON-derived signature (FN-DSA),FALCON,asymmetric,lattice (NTRU),quantum_resistant_believed,FIPS_under_development,SRC-005,verified

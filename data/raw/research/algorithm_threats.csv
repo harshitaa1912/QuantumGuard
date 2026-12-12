@@ -1,0 +1,11 @@
+algorithm_id,threat_id,effect,source_id
+ALG-RSA-ENC,THR-SHOR,vulnerable,SRC-005
+ALG-RSA-SIG,THR-SHOR,vulnerable,SRC-005
+ALG-DH,THR-SHOR,vulnerable,SRC-005
+ALG-ECDH,THR-SHOR,vulnerable,SRC-005
+ALG-ECDSA,THR-SHOR,vulnerable,SRC-005
+ALG-ED25519,THR-SHOR,vulnerable,SRC-005
+ALG-X25519,THR-SHOR,vulnerable,SRC-005
+ALG-AES,THR-GROVER,reduced_margin_not_broken,SRC-005
+ALG-SHA2,THR-GROVER,reduced_margin_not_broken,SRC-005
+ALG-SHA3,THR-GROVER,reduced_margin_not_broken,SRC-005

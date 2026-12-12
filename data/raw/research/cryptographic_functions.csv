@@ -1,0 +1,8 @@
+function_id,name,description,parent_function_id,source_id
+FN-KEYEST,Key establishment,Establishing shared secret keying material between parties (umbrella),,SRC-005
+FN-KEM,Key encapsulation,KEM (KeyGen/Encaps/Decaps) establishing a shared secret key,FN-KEYEST,SRC-005
+FN-KEYAGREE,Key agreement,"Pair-wise key agreement (e.g., DH, ECDH)",FN-KEYEST,SRC-005
+FN-KEYTRANSPORT,Key transport,"One party selects and distributes the key (e.g., RSA key transport)",FN-KEYEST,SRC-005
+FN-SIGN,Digital signature,"Generate/verify signatures for authentication, integrity, non-repudiation",,SRC-003
+FN-SYMENC,Symmetric encryption,Block-cipher based confidentiality,,SRC-005
+FN-HASH,Hashing,Fixed-length hash / XOF functions,,SRC-005

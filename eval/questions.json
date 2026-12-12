@@ -1,1 +1,22 @@
-[]
+[
+{"id":1,"type":"direct","question":"Is ECDH P-256 quantum-vulnerable?","ground_truth":"Yes. Replaced by ML-KEM (FIPS 203).","must_mention":["ECDH","ML-KEM","FIPS 203"],"must_not_mention":["ML-DSA"]},
+{"id":2,"type":"direct","question":"Is RSA-2048 quantum-vulnerable?","ground_truth":"Yes. Replaced by ML-DSA for signatures (FIPS 204).","must_mention":["RSA","ML-DSA","FIPS 204"],"must_not_mention":["ML-KEM"]},
+{"id":3,"type":"direct","question":"Is ML-KEM-768 safe?","ground_truth":"Yes. It is lattice-based and standardized in FIPS 203.","must_mention":["ML-KEM","FIPS 203","safe"],"must_not_mention":["vulnerable"]},
+{"id":4,"type":"direct","question":"Which standard covers ML-DSA?","ground_truth":"FIPS 204.","must_mention":["ML-DSA","FIPS 204"],"must_not_mention":["FIPS 203"]},
+{"id":5,"type":"direct","question":"What is the effect of AES-128 under Grover's algorithm?","ground_truth":"AES-128 is reduced; migrate to AES-256.","must_mention":["AES-128","AES-256","reduced"],"must_not_mention":["vulnerable"]},
+{"id":6,"type":"indirect","question":"Which algorithms make app_smartmeter vulnerable?","ground_truth":"ECDH P-256 and ECDSA P-256 through its TLS configuration.","must_mention":["ECDH","ECDSA","app_smartmeter"],"must_not_mention":["ML-KEM"]},
+{"id":7,"type":"indirect","question":"What is the dependency path for app_smartmeter?","ground_truth":"Application to ESP32-S3 to TLS protocol to vulnerable algorithms to Shor threat.","must_mention":["app_smartmeter","dev_esp32s3_01","threat_shor"],"must_not_mention":["unknown"]},
+{"id":8,"type":"indirect","question":"Is app_payments indirectly vulnerable?","ground_truth":"Yes, through TLS and ECDH/ECDSA.","must_mention":["app_payments","ECDH","ECDSA"],"must_not_mention":["safe"]},
+{"id":9,"type":"indirect","question":"Which protocols inherit quantum vulnerability?","ground_truth":"TLS and DTLS configurations containing ECDH or ECDSA inherit vulnerability.","must_mention":["TLS","ECDH","ECDSA"],"must_not_mention":["none"]},
+{"id":10,"type":"indirect","question":"Does SSH with ECDH and Ed25519 need migration?","ground_truth":"Yes, both public-key algorithms are vulnerable.","must_mention":["SSH","ECDH","Ed25519"],"must_not_mention":["safe"]},
+{"id":11,"type":"hardware","question":"Does ML-DSA-65 fit the ESP32-S3?","ground_truth":"Yes under the 50 percent RAM headroom assumption, at 77.76 KB versus 256 KB usable RAM; Cortex-M4 evidence is proxy.","must_mention":["ML-DSA-65","256","proxy"],"must_not_mention":["measured on Xtensa"]},
+{"id":12,"type":"hardware","question":"Is there an ML-KEM-512 benchmark measured directly on ESP32-S3?","ground_truth":"No direct ESP32-S3 measurement exists. pqm4 Cortex-M4 data is available as proxy and does not establish a measured Xtensa result.","must_mention":["ML-KEM-512","proxy","ESP32-S3"],"must_not_mention":["measured on Xtensa"]},
+{"id":13,"type":"hardware","question":"What is the usable RAM for hardware migration?","ground_truth":"50 percent of device RAM is usable for cryptography.","must_mention":["50 percent","RAM_HEADROOM"],"must_not_mention":["100 percent"]},
+{"id":14,"type":"hardware","question":"What if no PQC candidate fits a device?","ground_truth":"Recommend strategy_defer_and_isolate.","must_mention":["strategy_defer_and_isolate","fit"],"must_not_mention":["strategy_pure_pqc"]},
+{"id":15,"type":"hardware","question":"Which benchmark source is used for ML-KEM and ML-DSA?","ground_truth":"pqm4 Cortex-M4 benchmark data.","must_mention":["pqm4","Cortex-M4"],"must_not_mention":["wall-clock measured"]},
+{"id":16,"type":"priority","question":"Which application has highest migration priority?","ground_truth":"app_smartmeter has score 72.0 and is critical.","must_mention":["app_smartmeter","72"],"must_not_mention":["app_payments"]},
+{"id":17,"type":"priority","question":"What is app_payments priority score?","ground_truth":"60.0, critical tier.","must_mention":["app_payments","60","critical"],"must_not_mention":["low"]},
+{"id":18,"type":"priority","question":"Which applications have HNDL risk?","ground_truth":"Smart Meter Telemetry and Payment Service.","must_mention":["Smart Meter","Payment","HNDL"],"must_not_mention":["no HNDL"]},
+{"id":19,"type":"priority","question":"How is priority score calculated?","ground_truth":"Sensitivity times shelf life times exposure 1.2 for internet-facing applications.","must_mention":["sensitivity","shelf life","exposure"],"must_not_mention":["RAM"]},
+{"id":20,"type":"priority","question":"What is the critical priority threshold?","ground_truth":"Score 60 or higher.","must_mention":["60","critical"],"must_not_mention":["30"]}
+]

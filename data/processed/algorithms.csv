@@ -1,0 +1,18 @@
+algo_id,name,type,family,quantum_status,replaced_by,standard,parent_class,primitive,nist_quantum_level,parameter_set
+algo_rsa2048,RSA-2048,signature,rsa,vulnerable,algo_mldsa65,,AsymmetricAlgorithm,signature,0,2048
+algo_dh2048,Diffie-Hellman 2048,key_exchange,dh,vulnerable,algo_mlkem768,,AsymmetricAlgorithm,key-agree,0,2048
+algo_ecdh_p256,ECDH P-256,key_exchange,ecc,vulnerable,algo_mlkem768,,AsymmetricAlgorithm,key-agree,0,P-256
+algo_x25519,X25519,key_exchange,ecc,vulnerable,algo_mlkem768,,AsymmetricAlgorithm,key-agree,0,
+algo_ecdsa_p256,ECDSA P-256,signature,ecc,vulnerable,algo_mldsa65,,DigitalSignature,signature,0,P-256
+algo_ed25519,Ed25519,signature,ecc,vulnerable,algo_mldsa65,,DigitalSignature,signature,0,
+algo_mlkem512,ML-KEM-512,kem,lattice,safe,,std_fips203,AsymmetricAlgorithm,kem,1,512
+algo_mlkem768,ML-KEM-768,kem,lattice,safe,,std_fips203,AsymmetricAlgorithm,kem,3,768
+algo_mlkem1024,ML-KEM-1024,kem,lattice,safe,,std_fips203,AsymmetricAlgorithm,kem,5,1024
+algo_mldsa44,ML-DSA-44,signature,lattice,safe,,std_fips204,DigitalSignature,signature,2,44
+algo_mldsa65,ML-DSA-65,signature,lattice,safe,,std_fips204,DigitalSignature,signature,3,65
+algo_mldsa87,ML-DSA-87,signature,lattice,safe,,std_fips204,DigitalSignature,signature,5,87
+algo_slhdsa_128s,SLH-DSA-128s,signature,hash_based,safe,,std_fips205,DigitalSignature,signature,1,128s
+algo_slhdsa_128f,SLH-DSA-128f,signature,hash_based,safe,,std_fips205,DigitalSignature,signature,1,128f
+algo_aes128,AES-128,symmetric,symmetric,reduced,algo_aes256,,EncryptionAlgorithm,block-cipher,1,128
+algo_aes256,AES-256,symmetric,symmetric,safe,,,EncryptionAlgorithm,block-cipher,5,256
+algo_sha256,SHA-256,hash,symmetric,safe,,,HashFunction,hash,2,256
